@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code Studio — Pro Generator &amp; Customizer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Crect x='6' y='6' width='8' height='8' rx='2' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Crect x='8.8' y='8.8' width='2.4' height='2.4' rx='0.6' fill='%23fff'/%3E%3Crect x='18' y='6' width='8' height='8' rx='2' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Crect x='20.8' y='8.8' width='2.4' height='2.4' rx='0.6' fill='%23fff'/%3E%3Crect x='6' y='18' width='8' height='8' rx='2' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Crect x='8.8' y='20.8' width='2.4' height='2.4' rx='0.6' fill='%23fff'/%3E%3Crect x='18' y='18' width='3' height='3' rx='0.8' fill='%23fff'/%3E%3Crect x='23' y='18' width='3' height='3' rx='0.8' fill='%23fff'/%3E%3Crect x='18' y='23' width='3' height='3' rx='0.8' fill='%23fff'/%3E%3Crect x='23' y='23' width='3' height='3' rx='0.8' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="studio-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2" />
+          <rect x="5.5" y="5.5" width="2" height="2" rx="0.5" fill="currentColor" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2" />
+          <rect x="16.5" y="5.5" width="2" height="2" rx="0.5" fill="currentColor" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2" />
+          <rect x="5.5" y="16.5" width="2" height="2" rx="0.5" fill="currentColor" />
+          <rect x="14" y="14" width="2.8" height="2.8" rx="0.7" fill="currentColor" />
+          <rect x="18.2" y="14" width="2.8" height="2.8" rx="0.7" fill="currentColor" />
+          <rect x="14" y="18.2" width="2.8" height="2.8" rx="0.7" fill="currentColor" />
+          <rect x="18.2" y="18.2" width="2.8" height="2.8" rx="0.7" fill="currentColor" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title-row">
+          <h1 class="brand-title">QR Code Studio</h1>
+          <span class="brand-badge">Pro</span>
+        </div>
+        <p class="brand-subtitle">Client-side Canvas &amp; Vector Atelier</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <span class="header-meta" id="headerMeta" aria-live="polite">
+        <span class="header-meta-dot" aria-hidden="true"></span>
+        <span id="headerMetaText">V2 · 25×25 · M</span>
+      </span>
+      <button type="button" class="btn btn-shuffle" id="shuffleBtn" title="Shuffle scannable style (Alt+S)" aria-label="Shuffle scannable style">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+        </svg>
+        <span>Shuffle</span>
+      </button>
+      <button type="button" class="btn btn-ghost btn-sm" id="resetBtn" title="Reset all settings to defaults" aria-label="Reset to defaults">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span>Reset</span>
+      </button>
+      <button type="button" class="btn-icon" id="themeToggleBtn" aria-label="Toggle dark or light studio theme" title="Toggle theme (Alt+T)">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="studio-layout">
+    <aside class="sidebar" aria-label="QR Code customization controls">
+      <div class="studio-tabs-wrap">
+        <div class="studio-tabs" role="tablist" aria-label="Inspector sections">
+          <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
+          <button type="button" class="studio-tab" role="tab" id="tabContent" aria-selected="true" aria-controls="panelContent" data-tab="content">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6M8 13h8M8 17h5" />
+            </svg>
+            <span>Content</span>
+          </button>
+          <button type="button" class="studio-tab" role="tab" id="tabStyle" aria-selected="false" aria-controls="panelStyle" data-tab="style" tabindex="-1">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+            </svg>
+            <span>Style</span>
+          </button>
+          <button type="button" class="studio-tab" role="tab" id="tabLogo" aria-selected="false" aria-controls="panelLogo" data-tab="logo" tabindex="-1">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+              <circle cx="9" cy="9" r="2" />
+              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+            </svg>
+            <span>Logo</span>
+            <span class="tab-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-scroll">
+        <section class="tab-panel is-active" id="panelContent" role="tabpanel" aria-labelledby="tabContent">
+          <div class="panel-section">
+            <div class="panel-static-header">
+              <span class="panel-title"><span class="panel-title-dot" aria-hidden="true"></span>Encoding Mode</span>
+            </div>
+            <div class="panel-body-padded">
+              <div class="mode-grid" role="group" aria-label="QR Code data type">
+                <button type="button" class="mode-btn" data-mode="url" aria-pressed="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                  </svg>
+                  <span>URL</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="text" aria-pressed="false">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 6.1H3M21 12.1H3M15.1 18H3" />
+                  </svg>
+                  <span>Text</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="wifi" aria-pressed="false">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.859a10 10 0 0 1 14 0M8.5 16.429a5 5 0 0 1 7 0" />
+                  </svg>
+                  <span>Wi-Fi</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="vcard" aria-pressed="false">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                  <span>vCard</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="email" aria-pressed="false">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                  <span>Email</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="sms" aria-pressed="false">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                  <span>SMS / Tel</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-static-header">
+              <span class="panel-title" id="modeFieldsTitle">Website URL</span>
+            </div>
+            <div class="panel-body-padded">
+              <div class="mode-fields is-active" data-mode-panel="url">
+                <div class="field">
+                  <label class="field-label" for="urlInput">Destination URL</label>
+                  <input type="text" class="input" id="urlInput" placeholder="https://example.com" value="https://qrstudio.app" autocomplete="url" />
+                  <span class="field-error" id="urlError" role="alert"></span>
+                </div>
+                <label class="toggle-row" for="urlAutoHttps">
+                  <span class="toggle-text">
+                    <span class="toggle-title">Auto-prepend https://</span>
+                    <span class="toggle-desc">Automatically adds protocol if missing</span>
+                  </span>
+                  <span class="switch">
+                    <input type="checkbox" id="urlAutoHttps" checked />
+                    <span class="switch-track"></span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="mode-fields" data-mode-panel="text">
+                <div class="field">
+                  <label class="field-label" for="textInput">
+                    <span>Plain Text</span>
+                    <span class="field-hint" id="textCharCount">0 chars</span>
+                  </label>
+                  <textarea class="textarea" id="textInput" rows="5" placeholder="Enter any text, note, code, or UTF-8 message..."></textarea>
+                </div>
+              </div>
+
+              <div class="mode-fields" data-mode-panel="wifi">
+                <div class="field">
+                  <label class="field-label" for="wifiSsid">Network Name (SSID)</label>
+                  <input type="text" class="input" id="wifiSsid" placeholder="MyStudioWiFi" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="wifiEncryption">Security / Encryption</label>
+                  <select class="select" id="wifiEncryption">
+                    <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+                    <option value="WEP">WEP</option>
+                    <option value="nopass">None (Open Network)</option>
+                  </select>
+                </div>
+                <div class="field" id="wifiPasswordWrap">
+                  <label class="field-label" for="wifiPassword">Password</label>
+                  <div class="input-with-action">
+                    <input type="password" class="input" id="wifiPassword" placeholder="Network password" autocomplete="off" />
+                    <button type="button" class="input-action-btn" id="wifiTogglePass" aria-label="Show password" title="Show/hide password">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <label class="toggle-row" for="wifiHidden">
+                  <span class="toggle-text">
+                    <span class="toggle-title">Hidden network</span>
+                    <span class="toggle-desc">Network does not broadcast its SSID</span>
+                  </span>
+                  <span class="switch">
+                    <input type="checkbox" id="wifiHidden" />
+                    <span class="switch-track"></span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="mode-fields" data-mode-panel="vcard">
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field-label" for="vcardFirst">First Name</label>
+                    <input type="text" class="input" id="vcardFirst" placeholder="Alex" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="vcardLast">Last Name</label>
+                    <input type="text" class="input" id="vcardLast" placeholder="Morgan" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="vcardPhone">Phone</label>
+                  <input type="tel" class="input" id="vcardPhone" placeholder="+1 555 019 2834" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="vcardEmail">Email</label>
+                  <input type="email" class="input" id="vcardEmail" placeholder="alex@company.com" />
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field-label" for="vcardCompany">Company</label>
+                    <input type="text" class="input" id="vcardCompany" placeholder="Acme Studio" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="vcardTitle">Job Title</label>
+                    <input type="text" class="input" id="vcardTitle" placeholder="Design Lead" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="vcardWebsite">Website</label>
+                  <input type="text" class="input" id="vcardWebsite" placeholder="https://acme.studio" />
+                </div>
+              </div>
+
+              <div class="mode-fields" data-mode-panel="email">
+                <div class="field">
+                  <label class="field-label" for="emailTo">Recipient Email</label>
+                  <input type="email" class="input" id="emailTo" placeholder="hello@example.com" />
+                  <span class="field-error" id="emailError" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="emailSubject">Subject</label>
+                  <input type="text" class="input" id="emailSubject" placeholder="Quick question" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="emailBody">Message Body</label>
+                  <textarea class="textarea" id="emailBody" rows="4" placeholder="Write a pre-filled message..."></textarea>
+                </div>
+              </div>
+
+              <div class="mode-fields" data-mode-panel="sms">
+                <div class="field">
+                  <span class="field-label">Action Type</span>
+                  <div class="segmented" role="group" aria-label="SMS or Phone call">
+                    <button type="button" class="seg-btn" data-sms-type="sms" aria-pressed="true">SMS Message</button>
+                    <button type="button" class="seg-btn" data-sms-type="tel" aria-pressed="false">Phone Call</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="smsNumber">Phone Number</label>
+                  <input type="tel" class="input" id="smsNumber" placeholder="+1 555 010 9988" />
+                </div>
+                <div class="field" id="smsMessageWrap">
+                  <label class="field-label" for="smsMessage">Message (optional)</label>
+                  <textarea class="textarea" id="smsMessage" rows="3" placeholder="Hi! I scanned your QR code..."></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-body-padded">
+              <div class="field">
+                <div class="field-label">
+                  <span>Error Correction</span>
+                  <span class="range-value" id="quickEcBadge">M · 15%</span>
+                </div>
+                <div class="segmented" role="group" aria-label="Error correction level">
+                  <button type="button" class="seg-btn ec-btn" data-ec="L" aria-pressed="false">
+                    <span class="ec-letter">L</span><span class="ec-pct">7%</span>
+                  </button>
+                  <button type="button" class="seg-btn ec-btn" data-ec="M" aria-pressed="true">
+                    <span class="ec-letter">M</span><span class="ec-pct">15%</span>
+                  </button>
+                  <button type="button" class="seg-btn ec-btn" data-ec="Q" aria-pressed="false">
+                    <span class="ec-letter">Q</span><span class="ec-pct">25%</span>
+                  </button>
+                  <button type="button" class="seg-btn ec-btn" data-ec="H" aria-pressed="false">
+                    <span class="ec-letter">H</span><span class="ec-pct">30%</span>
+                  </button>
+                </div>
+                <span class="field-hint" id="ecHint">Balanced density and ~15% damage recovery.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="panelStyle" role="tabpanel" aria-labelledby="tabStyle">
+          <div class="panel-section">
+            <button type="button" class="panel-trigger" aria-expanded="true" aria-controls="secPresets">
+              <span class="panel-title"><span class="panel-title-dot" aria-hidden="true"></span>Curated Palettes</span>
+              <svg class="panel-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="panel-collapse is-open" id="secPresets">
+              <div class="panel-collapse-inner">
+                <div class="panel-body">
+                  <div class="preset-grid" id="presetGrid" role="group" aria-label="One-click color palette presets"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <button type="button" class="panel-trigger" aria-expanded="true" aria-controls="secColors">
+              <span class="panel-title"><span class="panel-title-dot" aria-hidden="true"></span>Colors &amp; Gradients</span>
+              <svg class="panel-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="panel-collapse is-open" id="secColors">
+              <div class="panel-collapse-inner">
+                <div class="panel-body">
+                  <div class="field">
+                    <span class="field-label">Foreground Fill</span>
+                    <div class="segmented" role="group" aria-label="Foreground fill mode">
+                      <button type="button" class="seg-btn" data-fg-type="solid" aria-pressed="true">Solid</button>
+                      <button type="button" class="seg-btn" data-fg-type="linear" aria-pressed="false">Linear</button>
+                      <button type="button" class="seg-btn" data-fg-type="radial" aria-pressed="false">Radial</button>
+                    </div>
+                  </div>
+
+                  <div class="field-row">
+                    <div class="field">
+                      <label class="field-label" for="fgColorHex" id="fgStop1Label">Foreground</label>
+                      <div class="color-control">
+                        <input type="color" class="color-swatch-input" id="fgColorPicker" value="#0f172a" aria-label="Foreground color picker" />
+                        <input type="text" class="color-hex" id="fgColorHex" value="#0F172A" maxlength="7" spellcheck="false" />
+                      </div>
+                    </div>
+                    <div class="field" id="fgStop2Wrap">
+                      <label class="field-label" for="fgColor2Hex">
+                        <span>Stop 2</span>
+                        <button type="button" class="btn btn-ghost btn-sm" id="swapGradientBtn" style="padding:1px 6px;font-size:10.5px;" title="Swap gradient colors">Swap</button>
+                      </label>
+                      <div class="color-control">
+                        <input type="color" class="color-swatch-input" id="fgColor2Picker" value="#0369a1" aria-label="Gradient second stop color picker" />
+                        <input type="text" class="color-hex" id="fgColor2Hex" value="#0369A1" maxlength="7" spellcheck="false" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="field is-hidden" id="fgAngleWrap">
+                    <div class="range-header">
+                      <label class="field-label" for="fgAngleInput">Gradient Angle</label>
+                      <span class="range-value" id="fgAngleVal">135°</span>
+                    </div>
+                    <div class="angle-control-row">
+                      <div class="angle-dial" id="angleDial" role="slider" tabindex="0" aria-label="Drag to rotate gradient angle" aria-valuemin="0" aria-valuemax="360" aria-valuenow="135">
+                        <span class="angle-dial-core" aria-hidden="true"></span>
+                        <span class="angle-dial-arm" id="angleDialArm" aria-hidden="true">
+                          <span class="angle-dial-knob"></span>
+                        </span>
+                      </div>
+                      <div class="angle-dial-side">
+                        <input type="range" class="range" id="fgAngleInput" min="0" max="360" step="5" value="135" />
+                        <div class="angle-chips" role="group" aria-label="Quick gradient angles">
+                          <button type="button" class="angle-chip" data-angle="0">0°</button>
+                          <button type="button" class="angle-chip" data-angle="45">45°</button>
+                          <button type="button" class="angle-chip" data-angle="90">90°</button>
+                          <button type="button" class="angle-chip is-active" data-angle="135">135°</button>
+                          <button type="button" class="angle-chip" data-angle="180">180°</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="sub-divider"></div>
+
+                  <div class="field">
+                    <label class="field-label" for="bgColorHex">Background</label>
+                    <div class="color-control" id="bgColorControl">
+                      <input type="color" class="color-swatch-input" id="bgColorPicker" value="#ffffff" aria-label="Background color picker" />
+                      <input type="text" class="color-hex" id="bgColorHex" value="#FFFFFF" maxlength="7" spellcheck="false" />
+                    </div>
+                  </div>
+
+                  <label class="toggle-row" for="bgTransparent">
+                    <span class="toggle-text">
+                      <span class="toggle-title">Transparent background</span>
+                      <span class="toggle-desc">Export PNG &amp; SVG with alpha channel</span>
+                    </span>
+                    <span class="switch">
+                      <input type="checkbox" id="bgTransparent" />
+                      <span class="switch-track"></span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <button type="button" class="panel-trigger" aria-expanded="true" aria-controls="secEyes">
+              <span class="panel-title"><span class="panel-title-dot" aria-hidden="true"></span>Finder Eye Colors</span>
+              <svg class="panel-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="panel-collapse is-open" id="secEyes">
+              <div class="panel-collapse-inner">
+                <div class="panel-body">
+                  <label class="toggle-row" for="eyeCustom">
+                    <span class="toggle-text">
+                      <span class="toggle-title">Custom eye colors</span>
+                      <span class="toggle-desc">Override outer ring &amp; inner dot</span>
+                    </span>
+                    <span class="switch">
+                      <input type="checkbox" id="eyeCustom" />
+                      <span class="switch-track"></span>
+                    </span>
+                  </label>
+                  <div class="field-row" id="eyePickersWrap">
+                    <div class="field">
+                      <label class="field-label" for="eyeOuterHex">Outer Ring</label>
+                      <div class="color-control is-disabled" id="eyeOuterControl">
+                        <input type="color" class="color-swatch-input" id="eyeOuterPicker" value="#0f172a" aria-label="Eye outer ring color picker" />
+                        <input type="text" class="color-hex" id="eyeOuterHex" value="#0F172A" maxlength="7" spellcheck="false" />
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="eyeInnerHex">Inner Dot</label>
+                      <div class="color-control is-disabled" id="eyeInnerControl">
+                        <input type="color" class="color-swatch-input" id="eyeInnerPicker" value="#4f46e5" aria-label="Eye inner dot color picker" />
+                        <input type="text" class="color-hex" id="eyeInnerHex" value="#4F46E5" maxlength="7" spellcheck="false" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <button type="button" class="panel-trigger" aria-expanded="true" aria-controls="secGeometry">
+              <span class="panel-title"><span class="panel-title-dot" aria-hidden="true"></span>Geometry &amp; Size</span>
+              <svg class="panel-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="panel-collapse is-open" id="secGeometry">
+              <div class="panel-collapse-inner">
+                <div class="panel-body">
+                  <div class="field">
+                    <span class="field-label">Data Module Style</span>
+                    <div class="shape-grid" role="group" aria-label="Data module shape">
+                      <button type="button" class="shape-tile" data-module-style="square" aria-pressed="false">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <rect x="3" y="3" width="8" height="8" /><rect x="13" y="3" width="8" height="8" />
+                          <rect x="3" y="13" width="8" height="8" /><rect x="13" y="13" width="8" height="8" />
+                        </svg>
+                        <span>Square</span>
+                      </button>
+                      <button type="button" class="shape-tile" data-module-style="rounded" aria-pressed="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <rect x="3" y="3" width="8" height="8" rx="2.5" /><rect x="13" y="3" width="8" height="8" rx="2.5" />
+                          <rect x="3" y="13" width="8" height="8" rx="2.5" /><rect x="13" y="13" width="8" height="8" rx="2.5" />
+                        </svg>
+                        <span>Rounded</span>
+                      </button>
+                      <button type="button" class="shape-tile" data-module-style="dots" aria-pressed="false">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <circle cx="7" cy="7" r="3.6" /><circle cx="17" cy="7" r="3.6" />
+                          <circle cx="7" cy="17" r="3.6" /><circle cx="17" cy="17" r="3.6" />
+                        </svg>
+                        <span>Dots</span>
+                      </button>
+                      <button type="button" class="shape-tile" data-module-style="diamond" aria-pressed="false">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <polygon points="7,3 11,7 7,11 3,7" /><polygon points="17,3 21,7 17,11 13,7" />
+                          <polygon points="7,13 11,17 7,21 3,17" /><polygon points="17,13 21,17 17,21 13,17" />
+                        </svg>
+                        <span>Diamond</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <span class="field-label">Finder Eye Style</span>
+                    <div class="shape-grid" role="group" aria-label="Finder eye shape">
+                      <button type="button" class="shape-tile" data-eye-style="square" aria-pressed="false">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <rect x="3" y="3" width="18" height="18" stroke="currentColor" stroke-width="2.6" />
+                          <rect x="8.5" y="8.5" width="7" height="7" fill="currentColor" />
+                        </svg>
+                        <span>Square</span>
+                      </button>
+                      <button type="button" class="shape-tile" data-eye-style="rounded" aria-pressed="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <rect x="3" y="3" width="18" height="18" rx="4.5" stroke="currentColor" stroke-width="2.6" />
+                          <rect x="8.5" y="8.5" width="7" height="7" rx="2" fill="currentColor" />
+                        </svg>
+                        <span>Rounded</span>
+                      </button>
+                      <button type="button" class="shape-tile" data-eye-style="leaf" aria-pressed="false">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M9,3 H15 A6,6 0 0 1 21,9 V21 H9 A6,6 0 0 1 3,15 V9 A6,6 0 0 1 9,3 Z" stroke="currentColor" stroke-width="2.5" />
+                          <path d="M11,8.5 H13 A2.5,2.5 0 0 1 15.5,11 V15.5 H11 A2.5,2.5 0 0 1 8.5,13 V11 A2.5,2.5 0 0 1 11,8.5 Z" fill="currentColor" />
+                        </svg>
+                        <span>Leaf</span>
+                      </button>
+                      <button type="button" class="shape-tile" data-eye-style="circle" aria-pressed="false">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.6" />
+                          <circle cx="12" cy="12" r="3.6" fill="currentColor" />
+                        </svg>
+                        <span>Circle</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="sub-divider"></div>
+
+                  <div class="field">
+                    <div class="range-header">
+                      <label class="field-label" for="quietZoneInput">Quiet Zone (Margin)</label>
+                      <span class="range-value" id="quietZoneVal">4 mod</span>
+                    </div>
+                    <input type="range" class="range" id="quietZoneInput" min="0" max="8" step="1" value="4" />
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="pixelSizeSelect">Export Resolution</label>
+                    <select class="select" id="pixelSizeSelect">
+                      <option value="256">256 × 256 px (Compact)</option>
+                      <option value="512">512 × 512 px (Web)</option>
+                      <option value="1024" selected>1024 × 1024 px (HD Recommended)</option>
+                      <option value="1536">1536 × 1536 px (Large)</option>
+                      <option value="2048">2048 × 2048 px (Print 4K)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <button type="button" class="panel-trigger" aria-expanded="true" aria-controls="secEc">
+              <span class="panel-title"><span class="panel-title-dot" aria-hidden="true"></span>Error Correction</span>
+              <svg class="panel-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="panel-collapse is-open" id="secEc">
+              <div class="panel-collapse-inner">
+                <div class="panel-body">
+                  <div class="segmented" role="group" aria-label="Error correction level">
+                    <button type="button" class="seg-btn ec-btn" data-ec="L" aria-pressed="false">
+                      <span class="ec-letter">L</span><span class="ec-pct">7%</span>
+                    </button>
+                    <button type="button" class="seg-btn ec-btn" data-ec="M" aria-pressed="true">
+                      <span class="ec-letter">M</span><span class="ec-pct">15%</span>
+                    </button>
+                    <button type="button" class="seg-btn ec-btn" data-ec="Q" aria-pressed="false">
+                      <span class="ec-letter">Q</span><span class="ec-pct">25%</span>
+                    </button>
+                    <button type="button" class="seg-btn ec-btn" data-ec="H" aria-pressed="false">
+                      <span class="ec-letter">H</span><span class="ec-pct">30%</span>
+                    </button>
+                  </div>
+                  <span class="field-hint" id="ecHintStyle">Higher error correction adds redundancy so damaged or logo-overlaid QR codes stay scannable.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="panelLogo" role="tabpanel" aria-labelledby="tabLogo">
+          <div class="panel-section">
+            <div class="panel-static-header">
+              <span class="panel-title"><span class="panel-title-dot" aria-hidden="true"></span>Brand Logo Upload</span>
+            </div>
+            <div class="panel-body-padded">
+              <input type="file" id="logoFileInput" class="sr-only" accept="image/png,image/jpeg,image/svg+xml,image/webp,.png,.jpg,.jpeg,.svg,.webp" />
+              <div class="dropzone" id="logoDropzone" role="button" tabindex="0" aria-label="Upload brand logo image. Click or drag and drop PNG, JPG, SVG, or WebP">
+                <div class="dropzone-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" x2="12" y1="3" y2="15" />
+                  </svg>
+                </div>
+                <p class="dropzone-title">Drop logo here or click to browse</p>
+                <p class="dropzone-sub">PNG, JPG, SVG, or WebP · Processed locally</p>
+              </div>
+
+              <div class="logo-active-card" id="logoActiveCard">
+                <div class="logo-thumb">
+                  <img id="logoThumbImg" alt="Uploaded logo preview" />
+                </div>
+                <div class="logo-meta">
+                  <p class="logo-filename" id="logoFileName">logo.png</p>
+                  <p class="logo-submeta" id="logoFileMeta">0 KB</p>
+                </div>
+                <button type="button" class="btn-danger-ghost" id="logoRemoveBtn" aria-label="Remove embedded logo">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-static-header">
+              <span class="panel-title"><span class="panel-title-dot" aria-hidden="true"></span>Badge Settings</span>
+            </div>
+            <div class="panel-body-padded">
+              <div class="logo-controls-wrap is-disabled" id="logoControlsWrap">
+                <div class="field">
+                  <div class="range-header">
+                    <label class="field-label" for="logoSizeInput">Logo Size</label>
+                    <span class="range-value" id="logoSizeVal">20%</span>
+                  </div>
+                  <input type="range" class="range" id="logoSizeInput" min="10" max="28" step="1" value="20" />
+                  <span class="field-hint">Safely capped at 28% of QR width to preserve scannability.</span>
+                </div>
+
+                <div class="field">
+                  <div class="range-header">
+                    <label class="field-label" for="logoPaddingInput">Badge Padding</label>
+                    <span class="range-value" id="logoPaddingVal">8 px</span>
+                  </div>
+                  <input type="range" class="range" id="logoPaddingInput" min="0" max="24" step="1" value="8" />
+                </div>
+
+                <div class="field">
+                  <span class="field-label">Badge Shape</span>
+                  <div class="segmented" role="group" aria-label="Logo badge background shape">
+                    <button type="button" class="seg-btn" data-logo-shape="none" aria-pressed="false">None</button>
+                    <button type="button" class="seg-btn" data-logo-shape="square" aria-pressed="false">Square</button>
+                    <button type="button" class="seg-btn" data-logo-shape="rounded" aria-pressed="true">Round</button>
+                    <button type="button" class="seg-btn" data-logo-shape="circle" aria-pressed="false">Circle</button>
+                  </div>
+                </div>
+
+                <div class="field" id="logoBgField">
+                  <label class="field-label" for="logoBgHex">Badge Background</label>
+                  <div class="color-control" id="logoBgControl">
+                    <input type="color" class="color-swatch-input" id="logoBgPicker" value="#ffffff" aria-label="Logo badge background color picker" />
+                    <input type="text" class="color-hex" id="logoBgHex" value="#FFFFFF" maxlength="7" spellcheck="false" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="callout-tip">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 16v-4M12 8h.01" />
+                </svg>
+                <span>Adding a logo automatically clears underlying data modules and bumps error correction to <strong>H (30%)</strong> for crisp, scannable integration.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <section class="preview-stage" id="previewStage" aria-label="Live QR code preview and export">
+      <div class="stage-aurora" aria-hidden="true">
+        <div class="aurora-orb aurora-orb-1"></div>
+        <div class="aurora-orb aurora-orb-2"></div>
+      </div>
+
+      <div class="stage-content">
+        <div class="stage-toolbar" role="toolbar" aria-label="Preview stage mode">
+          <div class="stage-view-group" role="group" aria-label="Display framing">
+            <button type="button" class="stage-view-btn" data-stage-view="studio" aria-pressed="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+              </svg>
+              <span>Studio</span>
+            </button>
+            <button type="button" class="stage-view-btn" data-stage-view="scanner" aria-pressed="false">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+                <line x1="7" y1="12" x2="17" y2="12" />
+              </svg>
+              <span>Scanner</span>
+            </button>
+            <button type="button" class="stage-view-btn" data-stage-view="poster" aria-pressed="false">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2" />
+                <line x1="9" y1="18" x2="15" y2="18" />
+              </svg>
+              <span>Poster</span>
+            </button>
+          </div>
+          <span class="toolbar-sep" aria-hidden="true"></span>
+          <button type="button" class="btn-scan-pulse" id="scanPulseBtn" title="Preview scan sweep animation">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span>Test Scan</span>
+          </button>
+        </div>
+
+        <div class="specimen-stage" id="specimenStage" data-view="studio">
+          <span class="reg-mark reg-tl" aria-hidden="true"></span>
+          <span class="reg-mark reg-tr" aria-hidden="true"></span>
+          <span class="reg-mark reg-bl" aria-hidden="true"></span>
+          <span class="reg-mark reg-br" aria-hidden="true"></span>
+
+          <div class="qr-card" id="qrCard">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="scanner-overlay" aria-hidden="true">
+              <span class="reticle reticle-tl"></span>
+              <span class="reticle reticle-tr"></span>
+              <span class="reticle reticle-bl"></span>
+              <span class="reticle reticle-br"></span>
+              <span class="laser-beam"></span>
+            </div>
+
+            <div class="qr-canvas-frame" id="qrCanvasFrame">
+              <canvas id="qrCanvas" width="368" height="368" aria-label="Live QR code preview"></canvas>
+              <div class="qr-empty-overlay" id="qrEmptyOverlay" role="status">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <path d="M14 14h3v3h-3zM20 14v3M14 20h6" />
+                </svg>
+                <strong>Enter data to generate</strong>
+                <p>Type a URL, message, Wi-Fi details, or contact info in the Content panel.</p>
+              </div>
+            </div>
+
+            <div class="poster-meta" id="posterMeta">
+              <input type="text" class="poster-headline" id="posterHeadline" value="SCAN TO VISIT" maxlength="28" aria-label="Editable poster caption" />
+              <span class="poster-sub" id="posterSub">qrstudio.app</span>
+            </div>
+
+            <div style="text-align:center;">
+              <div class="scanner-chip" id="scannerChip">
+                <span class="header-meta-dot" aria-hidden="true"></span>
+                <span class="scanner-chip-text" id="scannerChipText">https://qrstudio.app</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="diagnostics-stack">
+          <div class="meter-card">
+            <div class="meter-top">
+              <div class="status-pill is-good" id="scanBadge" role="status" aria-live="polite">
+                <span class="dot" aria-hidden="true"></span>
+                <span id="scanBadgeText">Optimal Scannability · 17.9:1</span>
+              </div>
+              <span class="meta-pill" id="stageMeta">V2 · 25×25 · EC M · 1024px</span>
+            </div>
+            <div class="meter-bars" id="meterBars" aria-hidden="true">
+              <span class="meter-seg is-good"></span>
+              <span class="meter-seg is-good"></span>
+              <span class="meter-seg is-good"></span>
+              <span class="meter-seg is-good"></span>
+            </div>
+          </div>
+          <div class="issues-list" id="issuesList" aria-live="polite"></div>
+        </div>
+
+        <div class="export-bar">
+          <button type="button" class="btn btn-primary" id="downloadPngBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" x2="12" y1="15" y2="3" />
+            </svg>
+            <span id="downloadPngLabel">PNG · 1024px</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="downloadSvgBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
+            <span>Download SVG</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="copyBtn">
+            <svg id="copyBtnIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+            </svg>
+            <span id="copyBtnLabel">Copy Image</span>
+          </button>
+        </div>
+
+        <div class="payload-box">
+          <button type="button" class="payload-toggle" id="payloadToggle" aria-expanded="false" aria-controls="payloadContent">
+            <span class="payload-toggle-left">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+              <span>Encoded Payload Preview</span>
+            </span>
+            <svg class="panel-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="payload-content" id="payloadContent">
+            <pre class="payload-code" id="payloadCode"></pre>
+          </div>
+        </div>
+
+        <div class="shortcut-hint" aria-hidden="true">
+          <span><kbd class="kbd">Alt</kbd> + <kbd class="kbd">S</kbd> Shuffle style</span>
+          <span><kbd class="kbd">Alt</kbd> + <kbd class="kbd">T</kbd> Toggle theme</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="qr-encoder.js"></script>
+  <script src="qr-renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
